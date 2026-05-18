@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VURBAN – Where Streets Meet Luxury</title>
+  <meta name="description"
+    content="VURBAN blends premium street style with high-end design. Shop the latest in luxury streetwear clothing and accessories." />
+  <meta property="og:title" content="VURBAN – Streetwear Meets Luxury" />
+  <meta property="og:description"
+    content="Discover VURBAN's premium street-luxury fashion collection, where edgy urban style meets lavish design." />
+  <meta property="og:image" content="assets/hero_main.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=Bebas+Neue&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════ CUSTOM CURSOR ═══════════════════════════════════ -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- ═══════════════════════════════════ LOADER ═══════════════════════════════════ -->
+  <div id="loader" class="loader">
+    <div class="loader-logo">V</div>
+    <div class="loader-bar">
+      <div class="loader-fill"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ HEADER ═══════════════════════════════════ -->
+  <header id="header" class="header" role="banner">
+    <nav class="nav" aria-label="Main Navigation">
+      <div class="nav-left">
+        <a href="#collections" class="nav-link" id="nav-shop">SHOP</a>
+        <a href="#categories" class="nav-link" id="nav-categories">CATEGORIES</a>
+        <a href="#editorial" class="nav-link" id="nav-editorial">EDITORIAL</a>
+      </div>
+
+      <a href="#hero" class="logo" id="logo" aria-label="VURBAN Home">
+        <span class="logo-v">V</span><span class="logo-urban">URBAN</span>
+      </a>
+
+      <div class="nav-right">
+        <a href="#about" class="nav-link" id="nav-about">ABOUT</a>
+        <a href="#contact" class="nav-link" id="nav-contact">CONTACT</a>
+        
+        <button class="nav-wishlist" id="wishlist-btn" aria-label="Wishlist">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+          </svg>
+          <span class="cart-count" id="wishlist-count">0</span>
+        </button>
+
+        <button class="nav-cart" id="cart-btn" aria-label="Shopping cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z" />
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <path d="M16 10a4 4 0 01-8 0" />
+          </svg>
+          <span class="cart-count" id="cart-count">0</span>
+        </button>
+      </div>
+
+      <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
+      <div class="mobile-menu-inner">
+        <a href="#collections" class="mobile-nav-link" id="m-shop">SHOP</a>
+        <a href="#categories" class="mobile-nav-link" id="m-categories">CATEGORIES</a>
+        <a href="#editorial" class="mobile-nav-link" id="m-editorial">EDITORIAL</a>
+        <a href="#about" class="mobile-nav-link" id="m-about">ABOUT</a>
+        <a href="#contact" class="mobile-nav-link" id="m-contact">CONTACT</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════ LOGIN/SIGNUP MODAL ═══════════════════════════════════ -->
+  <div class="auth-modal-overlay" id="auth-modal-overlay">
+    <div class="auth-modal" id="auth-modal">
+      <button class="auth-close" id="auth-close" aria-label="Close form">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="auth-card" id="auth-card">
+        <!-- Login Front -->
+        <div class="auth-front" id="auth-front-div">
+          <h2 class="auth-title">WELCOME BACK</h2>
+          <form class="auth-form" id="login-form">
+            <input type="email" placeholder="Email Address" required class="auth-input">
+            <input type="password" placeholder="Password" required class="auth-input">
+            <button type="submit" class="btn btn-gold btn-full auth-submit">SIGN IN</button>
+          </form>
+          
+          <div class="auth-divider" style="text-align:center; margin: 1.5rem 0; position:relative;">
+            <span style="background:var(--charcoal); padding:0 1rem; color:var(--ivory-dim); font-size:0.8rem; position:relative; z-index:1;">OR</span>
+            <div style="position:absolute; top:50%; left:0; width:100%; height:1px; background:rgba(255,255,255,0.1); z-index:0;"></div>
+          </div>
+          
+          <div style="display:flex; flex-direction:column; gap:1rem; margin-bottom:1.5rem;">
+            <button type="button" class="btn btn-outline btn-full auth-social-btn" id="btn-google-login" style="display:flex; align-items:center; justify-content:center; gap:0.5rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+              Sign in with Google
+            </button>
+            <button type="button" class="btn btn-outline btn-full auth-social-btn" id="btn-phone-login" style="display:flex; align-items:center; justify-content:center; gap:0.5rem;">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              Sign in with Phone
+            </button>
+          </div>
+          <p class="auth-switch">Don't have an account? <button type="button" id="go-to-signup">Sign up</button></p>
+        </div>
+        
+        <!-- Phone Number Input Step -->
+        <div class="auth-front" id="auth-phone-div" style="display: none;">
+          <h2 class="auth-title">PHONE LOGIN</h2>
+          <p style="color:var(--ivory-dim); margin-bottom:2rem; text-align:center; font-size:0.9rem;">Enter your mobile number</p>
+          <form class="auth-form" id="phone-login-form">
+            <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+              <select id="country-code" class="auth-input" style="width: 80px; padding: 0.5rem; cursor: pointer; text-align: center;">
+                <option value="+1">+1</option>
+                <option value="+44">+44</option>
+                <option value="+91" selected>+91</option>
+              </select>
+              <input type="tel" id="phone-input" placeholder="Phone Number" required class="auth-input" style="flex: 1; margin-bottom: 0;">
+            </div>
+            <button type="submit" class="btn btn-gold btn-full auth-submit" id="btn-send-otp">SEND OTP</button>
+          </form>
+          <div id="recaptcha-container"></div>
+          <p class="auth-switch" style="margin-top:2rem;"><button type="button" id="go-back-login-from-phone">← Back to Login</button></p>
+        </div>
+
+        <!-- OTP Step -->
+        <div class="auth-front" id="auth-otp-div" style="display: none;">
+          <h2 class="auth-title">VERIFY OTP</h2>
+          <p style="color:var(--ivory-dim); margin-bottom:2rem; text-align:center; font-size:0.9rem;">Enter the code sent to your phone</p>
+          <form class="auth-form" id="otp-form">
+            <input type="text" placeholder="------" required class="auth-input" maxlength="6" style="text-align:center; letter-spacing:0.5em; font-size:1.5rem;" id="otp-input">
+            <button type="submit" class="btn btn-gold btn-full auth-submit">VERIFY & LOGIN</button>
+          </form>
+          <p class="auth-switch" style="margin-top:2rem;"><button type="button" id="go-back-login">← Back to Login</button></p>
+        </div>
+
+        <!-- Signup Back -->
+        <div class="auth-back">
+          <h2 class="auth-title">JOIN VURBAN</h2>
+          <form class="auth-form" id="signup-form">
+            <input type="text" placeholder="Full Name" required class="auth-input">
+            <input type="email" placeholder="Email Address" required class="auth-input">
+            <input type="password" placeholder="Password" required class="auth-input">
+            <button type="submit" class="btn btn-gold btn-full auth-submit">CREATE ACCOUNT</button>
+          </form>
+          <p class="auth-switch">Already a member? <button type="button" id="go-to-login">Sign in</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ HERO ═══════════════════════════════════ -->
+  <section id="hero" class="hero" aria-label="Hero">
+    <div class="hero-bg">
+      <img src="assets/logo_gold.jpeg" alt="VURBAN – Gold Logo" class="hero-img" loading="eager" style="object-fit: contain; background-color: #050505;" />
+      <div class="hero-overlay" style="background: rgba(0,0,0,0.3);"></div>
+    </div>
+    <div class="hero-content" style="padding-top: 25vh;">
+      <div class="hero-cta reveal-up">
+        <button class="btn btn-gold" id="hero-get-started">GET STARTED</button>
+        <a href="#collections" class="btn btn-ghost" id="hero-shop-now">SHOP NOW</a>
+      </div>
+    </div>
+    <div class="hero-scroll-cue" aria-hidden="true">
+      <span>SCROLL TO DISCOVER</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ MARQUEE ═══════════════════════════════════ -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span>WHERE STREETS MEET LUXURY</span><span class="marquee-dot">✦</span>
+      <span>VURBAN SS 2026</span><span class="marquee-dot">✦</span>
+      <span>PREMIUM STREETWEAR</span><span class="marquee-dot">✦</span>
+      <span>URBAN LUXURY</span><span class="marquee-dot">✦</span>
+      <span>WHERE STREETS MEET LUXURY</span><span class="marquee-dot">✦</span>
+      <span>VURBAN SS 2026</span><span class="marquee-dot">✦</span>
+      <span>PREMIUM STREETWEAR</span><span class="marquee-dot">✦</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ CATEGORIES ═══════════════════════════════════ -->
+  <section id="categories" class="categories section" aria-labelledby="categories-heading">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-eyebrow">BROWSE BY</span>
+        <h2 id="categories-heading" class="section-title">CATEGORIES</h2>
+        <div class="section-divider" aria-hidden="true"></div>
+      </div>
+      <div class="categories-grid">
+        <a href="#collections" class="category-card reveal-up">
+          <img src="assets/collection_tshirt.png" onerror="this.src='assets/product_money_tee.jpeg'" alt="T-Shirts" class="category-img">
+          <div class="category-overlay">
+            <h3 class="category-title">T-SHIRTS</h3>
+          </div>
+        </a>
+        <a href="#collections" class="category-card reveal-up" style="transition-delay: 0.1s;">
+          <img src="assets/product_jacket.png" onerror="this.src='assets/product_samurai_hoodie.jpeg'" alt="Outerwear" class="category-img">
+          <div class="category-overlay">
+            <h3 class="category-title">OUTERWEAR</h3>
+          </div>
+        </a>
+        <a href="#collections" class="category-card reveal-up" style="transition-delay: 0.2s;">
+          <img src="assets/collection_sneakers.png" onerror="this.src='assets/editorial_street.jpeg'" alt="Accessories" class="category-img">
+          <div class="category-overlay">
+            <h3 class="category-title">ACCESSORIES</h3>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ COLLECTIONS ═══════════════════════════════════ -->
+  <section id="collections" class="collections section" aria-labelledby="collections-heading">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-eyebrow">SS 2026</span>
+        <h2 id="collections-heading" class="section-title">THE COLLECTION</h2>
+        <div class="section-divider" aria-hidden="true"></div>
+      </div>
+
+      <div class="product-grid" id="product-grid-container">
+        <!-- Products injected via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ PRODUCT DETAIL MODAL ═══════════════════════════════════ -->
+  <div class="product-modal-overlay" id="product-modal-overlay">
+    <div class="product-modal">
+      <button class="product-modal-close" id="product-modal-close" aria-label="Close product view">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+      <div class="product-modal-content">
+        <!-- Left: Image Gallery -->
+        <div class="product-gallery">
+          <img src="" id="pm-main-img" alt="Product Image" class="pm-main-img" />
+          <div class="pm-thumbnails">
+            <img src="" class="pm-thumb active" alt="Thumbnail 1">
+            <img src="" class="pm-thumb" alt="Thumbnail 2" style="filter: grayscale(100%);">
+            <img src="" class="pm-thumb" alt="Thumbnail 3" style="filter: contrast(120%);">
+          </div>
+        </div>
+        <!-- Right: Details -->
+        <div class="product-details">
+          <div class="pm-header">
+            <h2 class="pm-title" id="pm-title">Product Name</h2>
+            <div class="pm-price" id="pm-price">$0</div>
+          </div>
+          
+          <div class="pm-reviews">
+            <span class="pm-stars">★★★★★</span> <span class="pm-review-count">120 Reviews</span>
+          </div>
+          
+          <div class="pm-attributes">
+            <span class="pm-attr-badge">100% Cotton</span>
+            <span class="pm-attr-badge">Made in India 🇮🇳</span>
+          </div>
+
+          <p class="pm-desc" id="pm-desc">Product description goes here.</p>
+
+          <div class="pm-colors">
+            <h4>COLOR</h4>
+            <div class="swatches" id="pm-swatches">
+              <div class="swatch active" style="background: #000;" data-color="black"></div>
+              <div class="swatch" style="background: #fff; border:1px solid #ccc;" data-color="white"></div>
+              <div class="swatch" style="background: #800020;" data-color="burgundy"></div>
+            </div>
+          </div>
+
+          <div class="pm-sizes">
+            <h4>SIZE</h4>
+            <div class="size-selector">
+              <button class="size-btn">XS</button>
+              <button class="size-btn active">S</button>
+              <button class="size-btn">M</button>
+              <button class="size-btn">L</button>
+              <button class="size-btn">XL</button>
+            </div>
+          </div>
+
+          <div class="pm-custom">
+            <h4>MONOGRAM / CUSTOMIZE (Optional)</h4>
+            <input type="text" id="pm-custom-text" placeholder="Enter up to 10 characters" maxlength="10">
+          </div>
+
+          <div class="pm-actions">
+            <div class="pm-qty">
+              <button id="pm-qty-minus">-</button>
+              <span id="pm-qty-val">1</span>
+              <button id="pm-qty-plus">+</button>
+            </div>
+            <button class="btn btn-gold pm-add-to-cart" id="pm-add-cart">ADD TO CART</button>
+            <button class="wishlist-heart pm-wishlist" id="pm-wishlist-btn" aria-label="Add to wishlist">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="pm-social-share">
+            <span>Share:</span>
+            <a href="#">FB</a>
+            <a href="#">IG</a>
+            <a href="#">X</a>
+          </div>
+
+          <!-- Collapsible Tabs -->
+          <div class="pm-tabs">
+            <div class="pm-tab">
+              <input type="radio" id="tab-desc" name="pm-tabs" checked>
+              <label for="tab-desc">Description</label>
+              <div class="pm-tab-content">Detailed info about the product, fit, and styling.</div>
+            </div>
+            <div class="pm-tab">
+              <input type="radio" id="tab-care" name="pm-tabs">
+              <label for="tab-care">Fabric Care</label>
+              <div class="pm-tab-content">Machine wash cold. Do not bleach. Tumble dry low.</div>
+            </div>
+            <div class="pm-tab">
+              <input type="radio" id="tab-specs" name="pm-tabs">
+              <label for="tab-specs">Specifications</label>
+              <div class="pm-tab-content">Premium street-luxury blend. True to size fit. Custom hardware details.</div>
+            </div>
+            <div class="pm-tab">
+              <input type="radio" id="tab-del" name="pm-tabs">
+              <label for="tab-del">Delivery Info</label>
+              <div class="pm-tab-content">Ships within 2-3 business days. Free returns within 30 days.</div>
+            </div>
+          </div>
+
+          <!-- Recommended Products -->
+          <div class="pm-recommendations" style="margin-top: 3rem; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+            <h4 style="font-family:var(--font-display); margin-bottom:1rem; letter-spacing:0.05em; font-size:1.1rem;">YOU MIGHT ALSO LIKE</h4>
+            <div class="pm-rec-grid" id="pm-recommendations-grid" style="display:flex; gap:1rem; overflow-x:auto; padding-bottom:1rem; scrollbar-width:none;">
+              <!-- Injected via JS -->
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ BRAND STATEMENT ═══════════════════════════════════ -->
+  <section class="brand-statement" aria-label="Brand Statement">
+    <div class="brand-statement-inner reveal-up">
+      <p class="statement-text">
+        "We don't follow trends.<br />
+        <em>We set them.</em>"
+      </p>
+      <span class="statement-sig">— VURBAN</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ EDITORIAL ═══════════════════════════════════ -->
+  <section id="editorial" class="editorial section" aria-labelledby="editorial-heading">
+    <div class="container">
+      <div class="section-header reveal-up">
+        <span class="section-eyebrow">LOOKBOOK</span>
+        <h2 id="editorial-heading" class="section-title">EDITORIAL</h2>
+        <div class="section-divider" aria-hidden="true"></div>
+      </div>
+
+      <div class="editorial-grid">
+        <div class="editorial-main reveal-up" id="editorial-main-img">
+          <img src="assets/editorial_street.jpeg" alt="VURBAN editorial – Kanji tee with branded packaging and sneakers" loading="lazy" />
+          <div class="editorial-caption">
+            <span class="editorial-tag">SS 2026</span>
+            <h3>STREET CULTURE</h3>
+            <p>No excuses. No limits. Just evolve.</p>
+          </div>
+        </div>
+        <div class="editorial-side">
+          <div class="editorial-side-top reveal-up" id="editorial-side-img1">
+            <img src="assets/editorial_packaging.jpeg" alt="VURBAN editorial – branded packaging with Kanji tee" loading="lazy" />
+            <div class="editorial-caption editorial-caption-small">
+              <span class="editorial-tag">THE DROP</span>
+              <h3>UNBOXING</h3>
+            </div>
+          </div>
+          <div class="editorial-side-bottom reveal-up" id="editorial-side-img2">
+            <img src="assets/flatlay_money.jpeg" alt="VURBAN flatlay – Money tee product shot" loading="lazy" />
+            <div class="editorial-caption editorial-caption-small">
+              <span class="editorial-tag">FLATLAY</span>
+              <h3>MONEY TALKS</h3>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ ABOUT ═══════════════════════════════════ -->
+  <section id="about" class="about section" aria-labelledby="about-heading">
+    <div class="about-inner">
+      <div class="about-img-wrap reveal-up">
+        <img src="assets/logo_gold.jpeg" alt="VURBAN brand logo" loading="lazy" />
+        <div class="about-img-border" aria-hidden="true"></div>
+      </div>
+      <div class="about-content reveal-up">
+        <span class="section-eyebrow">THE VISION</span>
+        <h2 id="about-heading" class="section-title">ELEVATING THE<br /><em>CULTURE</em></h2>
+        <p class="about-text">
+          VURBAN represents the pinnacle of modern design, where uncompromising quality meets the raw energy of contemporary culture.
+        </p>
+        <p class="about-text">
+          We craft garments that are more than just clothing — they are a statement of intent, meticulously tailored for those who demand excellence in every detail.
+        </p>
+        <a href="#contact" class="btn btn-gold" id="about-cta">GET IN TOUCH</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ CONTACT ═══════════════════════════════════ -->
+  <section id="contact" class="contact section" aria-labelledby="contact-heading">
+    <div class="container">
+      <div class="contact-inner" style="display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;">
+        <div class="contact-info reveal-up">
+          <span class="section-eyebrow">GET IN TOUCH</span>
+          <h2 id="contact-heading" class="section-title">CONTACT<br /><em>US</em></h2>
+          <p class="contact-text" style="color:var(--ivory-dim); margin: 1.5rem 0;">Have a question about an order or just want to say hi? Drop us a line.</p>
+          <div class="contact-socials" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-top: 2rem;">
+            <a href="https://www.youtube.com/@V_urban.official" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="YouTube">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33 2.78 2.78 0 0 0 1.94 2c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.33 29 29 0 0 0-.46-5.33z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>
+              <span>@V_urban.official</span>
+            </a>
+            <a href="https://www.instagram.com/vurban.official" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Instagram">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+              <span>@vurban.official</span>
+            </a>
+            <a href="https://x.com/V_urbanofficial" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="X (Twitter)">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4l11.733 16h4.267l-11.733 -16z"></path><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"></path></svg>
+              <span>@V_urbanofficial</span>
+            </a>
+            <a href="https://www.facebook.com/people/V-Urban/pfbid02RMrYPGtAsDmykK1gzHm9hXA68zhD21pTX7Hit2wRZqQ35fnHNDUmpYRfEtDcSCDhl/?sk=reels_tab" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="Facebook">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+              <span>V-Urban</span>
+            </a>
+          </div>
+        </div>
+        <form class="contact-form reveal-up" id="contact-form" style="display: flex; flex-direction: column; gap: 1rem;">
+          <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+          <input type="text" name="name" placeholder="Name" required class="auth-input">
+          <input type="email" name="email" placeholder="Email Address" required class="auth-input">
+          <textarea name="message" placeholder="Message" rows="4" required class="auth-input" style="resize:none;"></textarea>
+          <button type="submit" class="btn btn-gold btn-full">SEND MESSAGE</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ TRUST BADGES ═══════════════════════════════════ -->
+  <section class="trust-features-section" style="background: var(--charcoal); padding: 4rem 2rem; border-top: 1px solid rgba(211,175,55,0.1);">
+    <div class="container">
+      <div class="trust-features-row" style="display: flex; justify-content: space-around; flex-wrap: wrap; gap: 2rem;">
+        <div class="trust-feature" style="display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center;">
+          <div class="trust-icon" style="width: 60px; height: 60px; border-radius: 50%; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          </div>
+          <span style="font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 0.05em; color: var(--ivory);">Made in India 🇮🇳</span>
+        </div>
+        <div class="trust-feature" style="display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center;">
+          <div class="trust-icon" style="width: 60px; height: 60px; border-radius: 50%; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          </div>
+          <span style="font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 0.05em; color: var(--ivory);">Assured Payment</span>
+        </div>
+        <div class="trust-feature" style="display: flex; flex-direction: column; align-items: center; gap: 1rem; text-align: center;">
+          <div class="trust-icon" style="width: 60px; height: 60px; border-radius: 50%; border: 1px solid var(--gold); display: flex; align-items: center; justify-content: center; color: var(--gold);">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </div>
+          <span style="font-family: var(--font-display); font-size: 1.2rem; letter-spacing: 0.05em; color: var(--ivory);">Great Quality</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════ FOOTER ═══════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <span class="logo-v">V</span><span class="logo-urban">URBAN</span>
+        <p class="footer-tagline">WHERE STREETS MEET LUXURY</p>
+        <div class="made-in-india mt-4">
+          <span class="badge-india">MADE IN INDIA 🇮🇳</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="footer-col">
+          <h4 class="footer-col-title">CUSTOMER CARE</h4>
+          <a href="#" class="footer-link">Contact Us</a>
+          <a href="#" class="footer-link">FAQs</a>
+          <a href="#" class="footer-link">Shipping Info</a>
+          <a href="#" class="footer-link">Return / Refund Policy</a>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">ABOUT US</h4>
+          <a href="#about" class="footer-link">Our Story</a>
+          <a href="#editorial" class="footer-link">Lookbook</a>
+          <a href="#" class="footer-link">Careers</a>
+        </div>
+        <div class="footer-col">
+          <h4 class="footer-col-title">LEGAL</h4>
+          <a href="#" class="footer-link">Privacy Policy</a>
+          <a href="#" class="footer-link">Terms & Conditions</a>
+        </div>
+      </div>
+    </div>
+    
+    <div class="footer-trust" style="display:flex; flex-direction:column; align-items:center; gap:2rem; padding-bottom: 2rem; border-bottom: 1px solid rgba(211,175,55,0.1); margin-bottom: 2rem;">
+      <div style="display:flex; gap: 3rem; justify-content: center; flex-wrap: wrap;">
+        <div class="trust-badge" style="display:flex; align-items:center; gap:0.5rem; font-family:var(--font-display); color:var(--gold);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <span>100% SECURE PAYMENT</span>
+        </div>
+        <div class="trust-badge" style="display:flex; align-items:center; gap:0.5rem; font-family:var(--font-display); color:var(--gold);">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+          </svg>
+          <span>100% ORIGINAL GUARANTEE</span>
+        </div>
+      </div>
+      <div class="payment-logos" style="display:flex; gap:1.5rem; flex-wrap:wrap; justify-content:center; align-items:center;">
+        <!-- External SVGs/Images for payment gateways -->
+        <img src="https://upload.wikimedia.org/wikipedia/commons/f/f2/Google_Pay_Logo.svg" alt="Google Pay" style="height:20px; filter:grayscale(1) brightness(200%);" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/24/Paytm_Logo_%28standalone%29.svg" alt="Paytm" style="height:12px; filter:grayscale(1) brightness(200%);" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/7/71/PhonePe_Logo.svg" alt="PhonePe" style="height:20px; filter:grayscale(1) brightness(200%);" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/d/d1/RuPay.svg" alt="RuPay" style="height:20px; filter:grayscale(1) brightness(200%);" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa" style="height:15px; filter:grayscale(1) brightness(200%);" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="MasterCard" style="height:24px; filter:grayscale(1) brightness(200%);" />
+        <img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Amazon_Pay_logo.svg" alt="Amazon Pay" style="height:20px; filter:grayscale(1) brightness(200%);" />
+        <span style="font-family:var(--font-display); font-size:14px; font-weight:600; color:#fff; border:1px solid #fff; padding:2px 6px; border-radius:4px;">FamPay</span>
+        <span style="font-family:var(--font-display); font-size:14px; font-weight:600; color:#fff; border:1px solid #fff; padding:2px 6px; border-radius:4px;">COD</span>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 VURBAN. All rights reserved. Crafted with ✦ in India.</p>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════════ WISHLIST SIDEBAR ═══════════════════════════════════ -->
+  <aside class="cart-sidebar" id="wishlist-sidebar" aria-label="Wishlist" aria-hidden="true">
+    <div class="cart-header">
+      <h3>YOUR WISHLIST</h3>
+      <button class="cart-close" id="wishlist-close" aria-label="Close wishlist">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    
+    <div class="wishlist-sync-prompt">
+      <p>Sign in to sync your wishlist across devices.</p>
+      <button id="wishlist-signin-btn">Sign In</button>
+    </div>
+
+    <div class="cart-items" id="wishlist-items">
+      <div class="cart-empty" id="wishlist-empty">
+        <p>Your wishlist is empty.</p>
+        <a href="#collections" class="btn btn-gold btn-sm" id="wishlist-shop-btn">BROWSE ITEMS</a>
+      </div>
+    </div>
+    
+    <div class="cart-footer" id="wishlist-footer" style="display:none; padding-bottom: 1rem;">
+      <div class="wishlist-email-reminder">
+        <input type="email" placeholder="Enter email for reminders" id="wl-reminder-email">
+        <button id="wl-reminder-btn">Set</button>
+      </div>
+      <button class="btn btn-outline btn-full" id="share-wishlist-btn">SHARE WISHLIST</button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════ CART SIDEBAR ═══════════════════════════════════ -->
+  <aside class="cart-sidebar" id="cart-sidebar" aria-label="Shopping cart" aria-hidden="true">
+    <div class="cart-header">
+      <h3>YOUR BAG</h3>
+      <button class="cart-close" id="cart-close" aria-label="Close cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18" />
+          <line x1="6" y1="6" x2="18" y2="18" />
+        </svg>
+      </button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty" id="cart-empty">
+        <p>Your bag is empty.</p>
+        <a href="#collections" class="btn btn-gold btn-sm" id="cart-shop-btn">SHOP NOW</a>
+      </div>
+    </div>
+    <div class="cart-footer" id="cart-footer" style="display:none">
+      <div class="cart-total">
+        <span>TOTAL</span>
+        <span id="cart-total-price">$0</span>
+      </div>
+      <button class="btn btn-gold btn-full" id="checkout-btn">CHECKOUT</button>
+    </div>
+  </aside>
+
+  <div class="cart-overlay" id="cart-overlay"></div>
+
+  <!-- ═══════════════════════════════════ CHECKOUT FLOW ═══════════════════════════════════ -->
+  <div class="checkout-wrapper" id="checkout-wrapper">
+    <div class="checkout-container">
+      <div class="checkout-header">
+        <a href="#" id="close-checkout" class="back-link">← Back to Shop</a>
+        <div class="checkout-logo">
+          <span class="logo-v">V</span><span class="logo-urban">URBAN</span>
+        </div>
+        <div style="width:100px; display:flex; justify-content:flex-end;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </div>
+      </div>
+
+      <div class="checkout-sidebar-info" id="checkout-sidebar-info">
+        <h4>ORDER SUMMARY</h4>
+        <div id="checkout-summary-items"></div>
+        <div class="checkout-summary-total">Total: <span id="checkout-summary-total-val">$0</span></div>
+      </div>
+
+      <div class="checkout-main">
+        <div class="checkout-progress">
+          <div class="progress-step active" id="step-1-ind">1. SHIPPING</div>
+          <div class="progress-step" id="step-2-ind">2. PAYMENT</div>
+          <div class="progress-step" id="step-3-ind">3. REVIEW</div>
+        </div>
+
+        <div class="checkout-content">
+          <!-- Step 1: Shipping -->
+          <div class="checkout-step active" id="step-1">
+            <h3 class="checkout-title">SHIPPING DETAILS</h3>
+            <form class="checkout-form" id="form-shipping">
+              <input type="text" placeholder="Full Name" required class="checkout-input">
+              <div style="display:flex; gap:1rem; align-items:center; margin-bottom: 1rem;">
+                <input type="text" id="checkout-street" placeholder="Street Address" required class="checkout-input" style="flex:1; margin-bottom:0;">
+                <button type="button" id="btn-use-location" class="btn btn-outline" style="white-space:nowrap; padding: 0.8rem 1rem; border-color: rgba(255,255,255,0.2);">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:0.5rem;vertical-align:middle;"><polygon points="3 11 22 2 13 21 11 13 3 11"></polygon></svg> Locate Me
+                </button>
+              </div>
+              <div class="checkout-row">
+                <select id="checkout-state" required class="checkout-input" style="cursor: pointer; appearance: none; background: rgba(255,255,255,0.02) url('data:image/svg+xml;utf8,<svg fill=%22white%22 height=%2224%22 viewBox=%220 0 24 24%22 width=%2224%22 xmlns=%22http://www.w3.org/2000/svg%22><path d=%22M7 10l5 5 5-5z%22/></svg>') no-repeat right 10px center;">
+                  <option value="" disabled selected>Select State</option>
+                  <option value="Bihar">Bihar</option>
+                  <option value="Jharkhand">Jharkhand</option>
+                  <option value="Uttar Pradesh">Uttar Pradesh</option>
+                  <option value="Maharashtra">Maharashtra</option>
+                  <option value="Delhi">Delhi</option>
+                </select>
+                <select id="checkout-city" required class="checkout-input" style="cursor: pointer; appearance: none; background: rgba(255,255,255,0.02) url('data:image/svg+xml;utf8,<svg fill=%22white%22 height=%2224%22 viewBox=%220 0 24 24%22 width=%2224%22 xmlns=%22http://www.w3.org/2000/svg%22><path d=%22M7 10l5 5 5-5z%22/></svg>') no-repeat right 10px center;">
+                  <option value="" disabled selected>Select City/District</option>
+                </select>
+              </div>
+              <input type="text" placeholder="Zip Code" required class="checkout-input">
+              <input type="text" placeholder="Contact Number" required class="checkout-input">
+              <button type="submit" class="btn btn-gold btn-full">NEXT: PAYMENT</button>
+            </form>
+          </div>
+
+          <!-- Step 2: Payment -->
+          <div class="checkout-step" id="step-2">
+            <h3 class="checkout-title">PAYMENT METHOD</h3>
+            <div class="payment-methods">
+              <label class="payment-option">
+                <input type="radio" name="payment" value="card" checked>
+                <span style="flex:1;">Credit / Debit Card</span>
+                <div style="display:flex;gap:0.5rem;">
+                  <svg width="24" height="15" viewBox="0 0 32 10" fill="currentColor" style="color:var(--ivory)"><path d="M13.2 0l-2.1 9.8H8.8L11 0h2.2zm7.1 0h-1.7c-.5 0-.9.3-1.1.8L14.2 9.8h2.3l.5-1.3h2.8l.3 1.3h2.2L20.3 0zm-3.5 6.7l1.3-3.6 1.1 3.6h-2.4zm10.7-3.9c0-1.7-2.4-1.8-2.4-2.5 0-.2.2-.4.6-.5h1.9V0h-1.9c-1 0-1.9.4-2.5 1-.6.7-.8 1.6-.8 2.4 0 1.8 2.5 1.9 2.5 2.5 0 .2-.3.5-.7.5h-2v2.1h2c1.1 0 2.2-.4 2.8-1.2.6-.7.7-1.6.7-2.3zM5.9 0L4.3 6.6 2.4.4C2.3.2 2.1 0 1.8 0H0l3.4 9.8h2.4L9.1 0H5.9z"/></svg>
+                  <svg width="24" height="15" viewBox="0 0 24 16" fill="none"><circle cx="7" cy="8" r="7" fill="#EB001B"/><circle cx="17" cy="8" r="7" fill="#F79E1B"/><path d="M12 13.9A7 7 0 0 0 12 2.1a7 7 0 0 0 0 11.8z" fill="#FF5F00"/></svg>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="upi">
+                <span style="flex:1;">UPI / GPay</span>
+                <div style="display:flex;gap:0.5rem;">
+                  <span style="font-weight:700;font-style:italic;color:#003479;font-size:12px">RuPay</span>
+                  <svg width="24" height="12" viewBox="0 0 30 12" fill="currentColor" style="color:var(--ivory)"><path d="M11.6 5.8v2.4h-2.5V2.3h2.5v2.3h.1c.3-.8 1.3-1.6 2.6-1.6 2.3 0 3.8 1.8 3.8 4.2s-1.5 4.2-3.8 4.2c-1.3 0-2.3-.7-2.6-1.5h-.1v1.5h-2.5V5.8h2.5zm0-1c0 1.3.8 2.3 2 2.3s2-1 2-2.3-.8-2.3-2-2.3-2 1-2 2.3zM25.7 11.4h-2.6L20.8 3h2.8l1.4 5.3h.1L26.5 3h2.7l-3.5 8.4z"/></svg>
+                </div>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="cod">
+                <span>Cash on Delivery</span>
+              </label>
+            </div>
+            <button type="button" class="btn btn-gold btn-full" id="btn-to-review">NEXT: REVIEW ORDER</button>
+          </div>
+
+          <!-- Step 3: Review -->
+          <div class="checkout-step" id="step-3">
+            <h3 class="checkout-title">REVIEW & CONFIRM</h3>
+            <p style="color:var(--ivory-dim); margin-bottom: 1rem;">Please confirm your details below before placing the order.</p>
+            <div class="review-items" id="checkout-review-items"></div>
+            <div class="review-total">
+              <span>FINAL TOTAL:</span>
+              <span id="checkout-review-total">$0</span>
+            </div>
+            <button type="button" class="btn btn-gold btn-full" id="btn-place-order">PLACE ORDER</button>
+          </div>
+
+          <!-- Step 4: Success -->
+          <div class="checkout-step" id="step-4">
+            <div style="text-align: center; padding: 3rem 0;">
+              <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2" style="margin-bottom: 1rem;">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                <polyline points="22 4 12 14.01 9 11.01"></polyline>
+              </svg>
+              <h3 class="checkout-title" style="color:var(--gold);">THANK YOU</h3>
+              <p style="color:var(--ivory-dim); margin-bottom: 2rem;">Your order #VUR-<span id="order-id"></span> has been placed successfully.</p>
+              <button type="button" class="btn btn-outline" id="btn-continue-shopping">CONTINUE SHOPPING</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+      <div class="checkout-footer" style="padding-top: 1rem;">
+        <div style="display:flex; align-items:center; gap: 1rem; color:var(--ivory-dim); font-size: 0.8rem; flex-wrap:wrap; justify-content:center;">
+          <span>Powered by Razorpay</span>
+          <span style="display:flex; align-items:center; gap:0.5rem; margin-left: 1rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            100% SECURE
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ ACCOUNT DASHBOARD ═══════════════════════════════════ -->
+  <div class="checkout-wrapper" id="account-wrapper">
+    <div class="checkout-container" style="max-width: 900px; margin-top:5vh; height:90vh; display:flex; flex-direction:column;">
+      <div class="checkout-header" style="flex-shrink:0;">
+        <a href="#" id="close-account" class="back-link">← Back to Shop</a>
+        <div class="checkout-logo">
+          <span class="logo-v">V</span><span class="logo-urban">URBAN</span>
+        </div>
+        <div style="width:100px; display:flex; justify-content:flex-end;">
+          <button id="account-logout-btn" style="background:none; border:none; color:var(--gold); cursor:pointer; font-family:var(--font-display); font-size:1rem; letter-spacing:0.05em;">LOGOUT</button>
+        </div>
+      </div>
+
+      <div style="display:flex; flex:1; overflow:hidden;">
+        <div class="account-sidebar" style="width:250px; border-right:1px solid rgba(255,255,255,0.05); padding:2rem; overflow-y:auto;">
+          <h2 style="font-family:var(--font-display); margin-bottom:2rem; font-size:1.5rem;" id="account-welcome-name">Welcome, User</h2>
+          <nav style="display:flex; flex-direction:column; gap:0.5rem;" id="account-nav">
+            <button class="account-nav-btn active" data-tab="acc-orders" style="background:none; border:none; color:var(--ivory); text-align:left; padding:0.8rem 1rem; cursor:pointer; font-family:var(--font-display); letter-spacing:0.05em; border-radius:4px;">ORDERS</button>
+            <button class="account-nav-btn" data-tab="acc-wishlist" style="background:none; border:none; color:var(--ivory-dim); text-align:left; padding:0.8rem 1rem; cursor:pointer; font-family:var(--font-display); letter-spacing:0.05em; border-radius:4px;">WISHLIST</button>
+            <button class="account-nav-btn" data-tab="acc-addresses" style="background:none; border:none; color:var(--ivory-dim); text-align:left; padding:0.8rem 1rem; cursor:pointer; font-family:var(--font-display); letter-spacing:0.05em; border-radius:4px;">ADDRESSES</button>
+            <button class="account-nav-btn" data-tab="acc-profile" style="background:none; border:none; color:var(--ivory-dim); text-align:left; padding:0.8rem 1rem; cursor:pointer; font-family:var(--font-display); letter-spacing:0.05em; border-radius:4px;">PROFILE</button>
+          </nav>
+        </div>
+        <div style="flex:1; padding:2rem; overflow-y:auto;" id="account-content-area">
+          <div id="acc-orders" class="acc-tab-content active">
+            <h3 class="checkout-title">ORDER HISTORY</h3>
+            <div id="acc-orders-list" style="border:1px solid rgba(255,255,255,0.1); padding:2rem; text-align:center; color:var(--ivory-dim);">
+              <p>You haven't placed any orders yet.</p>
+              <button class="btn btn-outline" style="margin-top:1rem;" id="btn-acc-shop-now">SHOP NOW</button>
+            </div>
+          </div>
+          <div id="acc-wishlist" class="acc-tab-content" style="display:none;">
+            <h3 class="checkout-title">YOUR WISHLIST</h3>
+            <div id="acc-wishlist-grid" class="product-grid" style="grid-template-columns:repeat(auto-fill, minmax(200px, 1fr));"></div>
+          </div>
+          <div id="acc-addresses" class="acc-tab-content" style="display:none;">
+            <h3 class="checkout-title">SAVED ADDRESSES</h3>
+            <button class="btn btn-outline" style="margin-bottom:1.5rem;">+ ADD NEW ADDRESS</button>
+            <div style="border:1px solid rgba(255,255,255,0.1); padding:1.5rem; border-radius:4px; position:relative;">
+              <span style="position:absolute; top:1rem; right:1rem; background:var(--gold); color:var(--charcoal); font-size:0.7rem; padding:0.2rem 0.5rem; border-radius:2px; font-weight:bold;">DEFAULT</span>
+              <p style="font-size:1.1rem; margin-bottom:0.5rem; font-family:var(--font-display);">John Doe</p>
+              <p style="color:var(--ivory-dim); font-size:0.9rem; line-height:1.5;">123 Luxury Lane, Cyber Hub<br>Gurugram, Haryana 122002<br>India</p>
+              <div style="margin-top:1rem; display:flex; gap:1rem;">
+                <button style="background:none; border:none; color:var(--gold); cursor:pointer; text-decoration:underline; font-size:0.8rem;">Edit</button>
+                <button style="background:none; border:none; color:#ff4444; cursor:pointer; text-decoration:underline; font-size:0.8rem;">Delete</button>
+              </div>
+            </div>
+          </div>
+          <div id="acc-profile" class="acc-tab-content" style="display:none;">
+            <h3 class="checkout-title">PROFILE DETAILS</h3>
+            <form class="checkout-form" style="max-width:500px;">
+              <input type="text" placeholder="Full Name" value="John Doe" class="checkout-input">
+              <input type="email" placeholder="Email Address" value="user@vurban.com" class="checkout-input">
+              <input type="tel" placeholder="Phone Number" class="checkout-input">
+              <button type="button" class="btn btn-gold" style="margin-top:1rem;">UPDATE PROFILE</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════ FLY TO CART ELEMENT ═══════════════════════════════════ -->
+  <img id="fly-img" class="fly-img" src="" alt="fly" aria-hidden="true">
+
+  <!-- ═══════════════════════════════════ TOAST ═══════════════════════════════════ -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="auth-provider.js"></script>
+  <script type="module" src="login-signup.js"></script>
+  <script type="module" src="otp-component.js"></script>
+  <script type="module" src="protected-route.js"></script>
+</body>
+
+</html>
